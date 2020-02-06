@@ -1,5 +1,3 @@
-Welcome to the river wiki!
-
 On this page, we're going to cover some of the high-level concepts of the River language.
 
 The main concept's we'll talk about are:

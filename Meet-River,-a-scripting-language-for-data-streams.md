@@ -20,7 +20,7 @@ Here is a simple example:
 #   Read > Write
 io.stdin > io.stdout
 ```
-This flow streams `STDIN` to `STDOUT`.
+> This script streams `STDIN` to `STDOUT`.
 
 # Binds
 
@@ -30,6 +30,7 @@ By default, the data streamed through the flow operator is anonymous. But you ca
 io.stdout >= in
 in > io.stdout
 ```
+> This script pipes `STDIN` to `STDOUT` (with a bind as an example)
 
 # Pipes
 
@@ -48,7 +49,20 @@ stream :> (
 
 data > logger > encode.base64 > logger >= data_b64
 ```
+> This script takes in data from `STDIN` prints it, then encodes it to Base64 and prints it again.
 
 # Splits
 
-**TODO**
+A split will take a stream and asynchronous process parts of it. If a pipe returns an array of data, then you can use the split (`|`) operator to iterate over it in parallel. Once you've finished iterating over a split, you can use the funnel (`|>`) operator, or funnel-bind (`|>=`) operator to turn the split back into an array.
+
+For example:
+```
+use split, hash, join
+
+io.stdin > split.lines >= paths
+paths | io.file.open > hash.sha1 |>= hashes
+
+(paths, hashes) > join.zip > io.stdout
+```
+> This script takes in a list of files from `STDIN` opens them, saves the hash of their content, and prints "\<path\> \<hash\>" to `STDOUT`
+
